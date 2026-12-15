@@ -1,8 +1,10 @@
 # Orb types: <name> <CPU cores> <memory GiB>. A Modal core is 2 vCPUs, so these are Amp's a1 sizes.
-# Each is the sandbox's hard limit; dispatch.py requests half of it (Modal bills max(request, use)).
+# Each is the sandbox's hard limit; dispatch.py requests half its CPU and all its memory, since a VM
+# sees only its memory request (Modal bills max(request, use)).
 # Add the same names in Amp's Settings → Orbs, on the provider's Edit dialog. No ORB_TYPE: medium.
 small    1  4
 medium   2  8
 large    4 16
+xl24     4 24
 xxlarge  8 32
 3xlarge  8 44

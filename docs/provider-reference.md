@@ -11,6 +11,7 @@ Both providers default to `medium` when Amp omits `ORB_TYPE`. The [Mac sizes](..
 | `small` | 2 | 4 | 1 | 4 |
 | `medium` | 4 | 8 | 2 | 8 |
 | `large` | 8 | 16 | 4 | 16 |
+| `xl24` | Unavailable | Unavailable | 4 | 24 |
 | `xxlarge` | Unavailable | Unavailable | 8 | 32 |
 | `3xlarge` | Unavailable | Unavailable | 8 | 44 |
 
@@ -44,7 +45,7 @@ The dispatcher locks each orb during a job. A capacity failure returns exit code
 
 ## Modal costs
 
-The sandbox requests half of each [size limit](#orb-sizes). Modal bills by the second for the greater of requested and actual usage. Paused orbs use no sandbox compute. Snapshot storage and the preemptible provider container have separate costs. The container requests 0.125 cores and 512 MiB. [Modal pricing](https://modal.com/pricing) lists the rates.
+The sandbox requests half the CPU and all the memory of each [size limit](#orb-sizes), because a VM sees only the memory it requests. Modal bills by the second for the greater of requested and actual usage. Paused orbs use no sandbox compute. Snapshot storage and the preemptible provider container have separate costs. The container requests 0.125 cores and 512 MiB. [Modal pricing](https://modal.com/pricing) lists the rates.
 
 ## Modal jobs and recovery
 

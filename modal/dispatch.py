@@ -19,8 +19,8 @@ Mapping onto Modal, all in app morbs-<provider> of the current Modal environment
   spawn, paused    -> restore the memory snapshot while it has an hour left, else boot the disk image
   ORB_SNAPSHOT_ID  -> snapshots/<id>.json: the orb's disk, booted once without processes and scrubbed of
                       credentials; each provider keeps its KEEP_SNAPSHOTS most recently used
-  ORB_TYPE         -> CPU cores and memory from modal/orb-types: the type is the limit, half of it the
-                      request. A spawn past MAX_RUNNING_ORBS running orbs fails with exit 3.
+  ORB_TYPE         -> CPU cores and memory from modal/orb-types: the type is the limit, half its CPU
+                      and all its memory the request. A spawn past MAX_RUNNING_ORBS running orbs fails with exit 3.
   delete           -> terminate, delete the orb's images and its record
   base image       -> base.json: Amp's image pinned by digest, since Modal keeps its first pull of a tag.
                       maintain pins a new one when Amp changes the orb runtime or the old one is 7 days old
@@ -198,8 +198,9 @@ def type_names():
 
 def sandbox_args(spec):
     cores, gib = spec
+    # A VM sees its CPU limit but only its memory request, so memory is requested in full.
     return dict(app=app(), runtime="vm", timeout=SANDBOX_TIMEOUT, cpu=(cores / 2, cores),
-                memory=(gib * 1024 // 2, gib * 1024), _experimental_enable_snapshot=True)
+                memory=gib * 1024, _experimental_enable_snapshot=True)
 
 
 def tags(orb_id):
